@@ -136,22 +136,23 @@ combine with the base file.
 
 ## Updating the HTTPS proxy
 
-The proxy image is pinned to Nginx 1.30.5, which includes the fix for
-[CVE-2026-42533](https://nginx.org/en/security_advisories.html) (fixed in stable
-1.30.4 and later). Keep this pin current when applying future security updates.
+The proxy image defaults to Nginx 1.30.8, which includes the November 2026
+security fixes. [Nginx security advisories](https://nginx.org/en/security_advisories.html)
 
-On an existing deployment, pull the updated repository and recreate only the
-proxy with the pinned image. This briefly interrupts HTTP and HTTPS access:
+On an existing deployment, update any `NGINX_IMAGE` pin in `.env` to
+`nginx:1.30.8` after pulling the updated repository. Then pull the image and
+recreate the proxy. This briefly interrupts HTTP and HTTPS access.
 
 ```sh
 git pull
+# Update NGINX_IMAGE in .env here if it is set.
 docker compose -f docker-compose-https.yml pull nginx
 docker compose -f docker-compose-https.yml up -d --no-deps --force-recreate nginx
 docker compose -f docker-compose-https.yml exec nginx nginx -t
 docker compose -f docker-compose-https.yml exec nginx nginx -v
 ```
 
-Verify that the running proxy reports `nginx/1.30.5`, then rerun the vulnerability
+Verify that the running proxy reports `nginx/1.30.8`, then rerun the vulnerability
 scan against the same host and port. Restarting or reloading the old container
 alone does not update its image; updating this repository alone does not patch
 a running deployment.

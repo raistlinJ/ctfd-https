@@ -34,7 +34,7 @@ services:
   # -------------------------------------------------
   nginx:
     # Pin a patched stable release; CVE-2026-42533 is fixed in 1.30.4+.
-    image: ${NGINX_IMAGE:-nginx:1.30.5}
+    image: ${NGINX_IMAGE:-nginx:1.30.8}
     container_name: ctfd-nginx
     restart: unless-stopped
     # Work around docker-default denying UNIX socket creation on this host.
